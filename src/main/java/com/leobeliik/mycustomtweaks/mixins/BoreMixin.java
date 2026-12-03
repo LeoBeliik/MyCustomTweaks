@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -42,7 +43,7 @@ public class BoreMixin {
 
 	@Overwrite
 	public boolean collideBurst(ManaBurst burst, HitResult rtr, boolean isManaBlock, boolean shouldKill, ItemStack stack) {
-		Entity entity = burst.entity();
+		Projectile entity = burst.entity();
 		Level level = entity.level();
 		Entity player = burst.entity().getOwner();
 
@@ -84,18 +85,17 @@ public class BoreMixin {
 
 				boolean sourceless = source.isEmpty() || !burst.isBurstSourceDimension(level);
 				boolean doWarp = warpItems && !sourceless;
-				Vec3 dropPosition = Vec3.atCenterOf(collidePos);
-
-				if (doWarp) {
-					if (level.getBlockEntity(source.get().pos()) instanceof ManaSpreaderBlockEntity spreader) {
-						Vec3 sourceVec = Vec3.atCenterOf(source.get().pos());
-						float xRot = spreader.getRotationY();
-						float yRot = -(spreader.getRotationX() + 90F);
-						Vec3 inverseSpreaderDirection = ManaBurstEntity.calculateBurstVelocity(xRot, yRot).normalize().reverse();
-						dropPosition = sourceVec.add(inverseSpreaderDirection);
-					}
+				Vec3 dropPosition;
+				if (doWarp && level.getBlockEntity(source.get().pos()) instanceof ManaSpreaderBlockEntity spreader) {
+					Vec3 sourceVec = Vec3.atCenterOf(source.get().pos());
+					float xRot = spreader.getXRot();
+					float yRot = spreader.getYRot();
+					Vec3 inverseSpreaderDirection = ManaBurstEntity.calculateBurstVelocity(yRot, xRot, -1);
+					dropPosition = sourceVec.add(inverseSpreaderDirection);
 				} else if (player != null && player.isAlive()) {
 					dropPosition = player.position();
+				} else {
+					dropPosition = Vec3.atCenterOf(collidePos);
 				}
 
 				if (level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {

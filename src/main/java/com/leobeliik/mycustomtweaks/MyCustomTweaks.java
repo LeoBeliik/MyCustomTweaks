@@ -35,7 +35,7 @@ public class MyCustomTweaks {
 	public void onShatBreak(PlayerEvent.BreakSpeed event) {
 		ItemStack stack = event.getEntity().getItemInHand(InteractionHand.MAIN_HAND);
 		Level level = event.getEntity().level();
-		if (stack.is(BotaniaItems.TERRA_TRUNCATOR) && event.getState().is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+		if (stack.getDescriptionId().equals("item.botania.terra_shatterer") && event.getState().is(BlockTags.MINEABLE_WITH_SHOVEL)) {
 			int efficiency = EnchantmentHelper.getItemEnchantmentLevel(
 					level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY),
 					stack);
@@ -47,8 +47,9 @@ public class MyCustomTweaks {
 	@SubscribeEvent
 	public void onCorporeaSparkUse(PlayerInteractEvent.RightClickBlock event) {
 		BlockEntity be = event.getLevel().getBlockEntity(event.getHitVec().getBlockPos());
+		ItemStack stack = event.getItemStack();
 		if ((be instanceof BaseContainerBlockEntity)
-				&& (event.getItemStack().is(BotaniaItems.CORPOREA_SPARK) || event.getItemStack().is(BotaniaItems.MASTER_CORPOREA_SPARK))) {
+				&& (stack.getDescriptionId().equals("item.botania.corporea_spark") || stack.getDescriptionId().equals("item.botania.master_corporea_spark"))) {
 			event.setUseBlock(TriState.FALSE);
 		}
 	}

@@ -7,11 +7,9 @@
   ],
   "mixins": [
     "DamageLensMixin",
-    "EnderAirMixin",
     "GravityLensMixin",
     "ManaBurstEntityMixin",
     "MagnetRingMixin",
-    "ColonyScreenMixin",
     "EquipmentHandlerMixin",
     "BoreMixin"
   ],
