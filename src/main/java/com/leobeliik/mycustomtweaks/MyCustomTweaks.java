@@ -19,8 +19,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import vazkii.botania.common.item.BotaniaItems;
-import vazkii.botania.common.item.rod.SkiesRodItem;
+import org.violetmoon.botania.common.item.BotaniaItems;
+import org.violetmoon.botania.common.item.rod.SkiesRodItem;
 
 @Mod(MyCustomTweaks.MODID)
 public class MyCustomTweaks {
@@ -35,7 +35,7 @@ public class MyCustomTweaks {
 	public void onShatBreak(PlayerEvent.BreakSpeed event) {
 		ItemStack stack = event.getEntity().getItemInHand(InteractionHand.MAIN_HAND);
 		Level level = event.getEntity().level();
-		if (stack.getDescriptionId().equals("item.botania.terra_shatterer") && event.getState().is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+		if (stack.is(BotaniaItems.TERRA_SHATTERER) && event.getState().is(BlockTags.MINEABLE_WITH_SHOVEL)) {
 			int efficiency = EnchantmentHelper.getItemEnchantmentLevel(
 					level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY),
 					stack);
@@ -57,12 +57,12 @@ public class MyCustomTweaks {
 	@SubscribeEvent
 	public void onUseTornado(PlayerInteractEvent.RightClickItem event) {
 		Player player = event.getEntity();
-		ItemStack itemstack = event.getItemStack();
+		ItemStack stack = event.getItemStack();
 
 		if (!player.isFallFlying() && player.getItemBySlot(EquipmentSlot.CHEST).canElytraFly(player)) {
 			Level level = player.level();
-			if (itemstack.getItem() instanceof SkiesRodItem tornado) {
-				if (!tornado.isBarVisible(itemstack)) {
+			if (stack.getItem() instanceof SkiesRodItem tornado) {
+				if (!tornado.isBarVisible(stack)) {
 					player.startFallFlying();
 					player.jumpFromGround();
 				}

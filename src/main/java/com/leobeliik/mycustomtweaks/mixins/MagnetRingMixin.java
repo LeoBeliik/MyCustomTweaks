@@ -11,26 +11,26 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import vazkii.botania.client.fx.SparkleParticleData;
-import vazkii.botania.common.component.BotaniaDataComponents;
-import vazkii.botania.common.helper.MathHelper;
-import vazkii.botania.common.item.equipment.bauble.RingOfMagnetizationItem;
+import org.violetmoon.botania.client.fx.SparkleParticleData;
+import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.helper.MathHelper;
+import org.violetmoon.botania.common.item.equipment.bauble.RingOfMagnetizationItem;
 
 import java.util.List;
 
 import static com.leobeliik.mycustomtweaks.MyCustomTweaksClient.magnetKey;
-import static vazkii.botania.common.item.equipment.bauble.RingOfMagnetizationItem.DEFAULT_RANGE;
+import static org.violetmoon.botania.common.item.equipment.bauble.RingOfMagnetizationItem.DEFAULT_RANGE;
 
 @Mixin(RingOfMagnetizationItem.class)
 public class MagnetRingMixin {
 
-	@Redirect(method = "Lvazkii/botania/common/item/equipment/bauble/RingOfMagnetizationItem;onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
+	@Redirect(method = "Lorg/violetmoon/botania/common/item/equipment/bauble/RingOfMagnetizationItem;onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isShiftKeyDown()Z"))
 	private boolean activeMagnet(LivingEntity b) {
 		return magnetKey.isDown();
 	}
 
-	@Inject(method = "Lvazkii/botania/common/item/equipment/bauble/RingOfMagnetizationItem;onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
+	@Inject(method = "Lorg/violetmoon/botania/common/item/equipment/bauble/RingOfMagnetizationItem;onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
 			at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))
 	public void onMagnetTick(ItemStack stack, LivingEntity living, CallbackInfo ci) {
 		double x = living.getX();

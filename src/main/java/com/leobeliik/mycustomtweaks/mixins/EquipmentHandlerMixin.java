@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vazkii.botania.common.handler.EquipmentHandler;
-import vazkii.botania.common.item.*;
-import vazkii.botania.common.lib.BotaniaTags;
+import org.violetmoon.botania.common.handler.EquipmentHandler;
+import org.violetmoon.botania.common.item.*;
+import org.violetmoon.botania.common.lib.BotaniaTags;
 
 @Mixin(EquipmentHandler.class)
 public class EquipmentHandlerMixin {
@@ -20,7 +20,7 @@ public class EquipmentHandlerMixin {
 	@UnknownNullability
 	public static EquipmentHandler instance;
 
-	@Inject(method = "Lvazkii/botania/common/handler/EquipmentHandler;isAccessory(Lnet/minecraft/world/item/ItemStack;)Z",
+	@Inject(method = "Lorg/violetmoon/botania/common/handler/EquipmentHandler;isAccessory(Lnet/minecraft/world/item/ItemStack;)Z",
 			at = @At("RETURN"), remap = false)
 	public boolean isAccessory(ItemStack stack, CallbackInfoReturnable cir) {
 		return stack.is(BotaniaTags.Items.MANA_USING_ITEMS) || isNiceItem(stack) || cir.getReturnValueZ();
