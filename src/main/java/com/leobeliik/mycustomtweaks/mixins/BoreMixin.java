@@ -90,7 +90,7 @@ public class BoreMixin {
 					float yRot = spreader.getYRot();
 					Vec3 inverseSpreaderDirection = ManaBurstEntity.calculateBurstVelocity(yRot, xRot, -1);
 					dropPosition = sourceVec.add(inverseSpreaderDirection);
-				} else if (player != null && player.isAlive()) {
+				} else if (player != null && player.isAlive() && canWarp) {
 					dropPosition = player.position();
 				} else {
 					dropPosition = Vec3.atCenterOf(collidePos);
